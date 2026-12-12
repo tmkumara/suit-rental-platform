@@ -1,0 +1,14 @@
+{
+  "name": "@suit-rental/validation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@suit-rental/shared": "workspace:*",
+    "zod": "^4.1.0"
+  }
+}

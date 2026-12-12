@@ -1,0 +1,21 @@
+{
+  "name": "@suit-rental/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "dev": "expo start --port 8081",
+    "typecheck": "tsc --noEmit",
+    "validate": "expo config --type public --json && expo export --platform android --no-bytecode --output-dir dist/mobile-check"
+  },
+  "dependencies": {
+    "@suit-rental/api-client": "workspace:*",
+    "expo": "~56.0.24",
+    "react": "19.2.3",
+    "react-native": "0.85.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0"
+  }
+}

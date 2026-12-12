@@ -1,0 +1,29 @@
+{
+  "name": "@suit-rental/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --watch --import tsx src/server.ts",
+    "start": "node --enable-source-maps dist/server.js",
+    "build": "esbuild src/server.ts --bundle --platform=node --target=node24 --format=esm --external:fastify --external:@fastify/* --external:zod --sourcemap --outfile=dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@fastify/swagger": "^9.5.0",
+    "@fastify/swagger-ui": "^5.2.0",
+    "fastify": "^5.6.0",
+    "@suit-rental/shared": "workspace:*",
+    "@suit-rental/validation": "workspace:*",
+    "drizzle-orm": "^0.45.0",
+    "mysql2": "^3.15.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.0",
+    "esbuild": "^0.27.0",
+    "tsx": "^4.20.0",
+    "@suit-rental/api-client": "workspace:*"
+  }
+}
