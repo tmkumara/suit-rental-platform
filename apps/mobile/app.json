@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Suit Rental Staff",
+    "slug": "suit-rental-staff",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "light"
+  }
+}
