@@ -10,12 +10,14 @@
     "validate": "expo config --type public --json && expo export --platform android --no-bytecode --output-dir dist/mobile-check"
   },
   "dependencies": {
+    "@expo/dom-webview": "~58.0.2",
     "@suit-rental/api-client": "workspace:*",
-    "expo": "~56.0.24",
-    "react": "19.2.3",
-    "react-native": "0.85.3"
+    "expo": "~58.1.3",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
   },
   "devDependencies": {
-    "@types/react": "^19.2.0"
+    "@types/react": "~19.3.0",
+    "react-dom": "19.3.0"
   }
 }
