@@ -1,0 +1,2234 @@
+{
+  "version": "5",
+  "dialect": "mysql",
+  "id": "c2165714-7a44-433b-8aa2-846a4f91ff13",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "u13_actors": {
+      "name": "u13_actors",
+      "columns": {
+        "u13_id": {
+          "name": "u13_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "u13_public_id": {
+          "name": "u13_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u13_actor_type": {
+          "name": "u13_actor_type",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u13_m01_tenant_id": {
+          "name": "u13_m01_tenant_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u13_u01_staff_user_id": {
+          "name": "u13_u01_staff_user_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u13_u02_customer_account_id": {
+          "name": "u13_u02_customer_account_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u13_u03_platform_admin_user_id": {
+          "name": "u13_u03_platform_admin_user_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u13_system_code": {
+          "name": "u13_system_code",
+          "type": "varchar(100) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u13_created_at": {
+          "name": "u13_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        }
+      },
+      "indexes": {
+        "uq_u13_public_id": {
+          "name": "uq_u13_public_id",
+          "columns": ["u13_public_id"],
+          "isUnique": true
+        },
+        "uq_u13_staff": {
+          "name": "uq_u13_staff",
+          "columns": ["u13_u01_staff_user_id"],
+          "isUnique": true
+        },
+        "uq_u13_customer": {
+          "name": "uq_u13_customer",
+          "columns": ["u13_u02_customer_account_id"],
+          "isUnique": true
+        },
+        "uq_u13_platform_admin": {
+          "name": "uq_u13_platform_admin",
+          "columns": ["u13_u03_platform_admin_user_id"],
+          "isUnique": true
+        },
+        "uq_u13_system_code": {
+          "name": "uq_u13_system_code",
+          "columns": ["u13_system_code"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_u13_m01_tenant": {
+          "name": "fk_u13_m01_tenant",
+          "tableFrom": "u13_actors",
+          "tableTo": "m01_tenants",
+          "columnsFrom": ["u13_m01_tenant_id"],
+          "columnsTo": ["m01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_u13_u01_staff": {
+          "name": "fk_u13_u01_staff",
+          "tableFrom": "u13_actors",
+          "tableTo": "u01_staff_users",
+          "columnsFrom": ["u13_m01_tenant_id", "u13_u01_staff_user_id"],
+          "columnsTo": ["u01_m01_tenant_id", "u01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_u13_u02_customer": {
+          "name": "fk_u13_u02_customer",
+          "tableFrom": "u13_actors",
+          "tableTo": "u02_customer_accounts",
+          "columnsFrom": ["u13_m01_tenant_id", "u13_u02_customer_account_id"],
+          "columnsTo": ["u02_m01_tenant_id", "u02_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_u13_u03_platform_admin": {
+          "name": "fk_u13_u03_platform_admin",
+          "tableFrom": "u13_actors",
+          "tableTo": "u03_platform_admin_users",
+          "columnsFrom": ["u13_u03_platform_admin_user_id"],
+          "columnsTo": ["u03_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "u13_actors_u13_id": {
+          "name": "u13_actors_u13_id",
+          "columns": ["u13_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_u13_identity_scope": {
+          "name": "ck_u13_identity_scope",
+          "value": "(`u13_actors`.`u13_actor_type` = 'STAFF' AND `u13_actors`.`u13_m01_tenant_id` IS NOT NULL AND `u13_actors`.`u13_u01_staff_user_id` IS NOT NULL AND `u13_actors`.`u13_u02_customer_account_id` IS NULL AND `u13_actors`.`u13_u03_platform_admin_user_id` IS NULL AND `u13_actors`.`u13_system_code` IS NULL) OR (`u13_actors`.`u13_actor_type` = 'CUSTOMER' AND `u13_actors`.`u13_m01_tenant_id` IS NOT NULL AND `u13_actors`.`u13_u01_staff_user_id` IS NULL AND `u13_actors`.`u13_u02_customer_account_id` IS NOT NULL AND `u13_actors`.`u13_u03_platform_admin_user_id` IS NULL AND `u13_actors`.`u13_system_code` IS NULL) OR (`u13_actors`.`u13_actor_type` = 'PLATFORM_ADMIN' AND `u13_actors`.`u13_m01_tenant_id` IS NULL AND `u13_actors`.`u13_u01_staff_user_id` IS NULL AND `u13_actors`.`u13_u02_customer_account_id` IS NULL AND `u13_actors`.`u13_u03_platform_admin_user_id` IS NOT NULL AND `u13_actors`.`u13_system_code` IS NULL) OR (`u13_actors`.`u13_actor_type` = 'SYSTEM' AND `u13_actors`.`u13_m01_tenant_id` IS NULL AND `u13_actors`.`u13_u01_staff_user_id` IS NULL AND `u13_actors`.`u13_u02_customer_account_id` IS NULL AND `u13_actors`.`u13_u03_platform_admin_user_id` IS NULL AND `u13_actors`.`u13_system_code` IS NOT NULL)"
+        }
+      }
+    },
+    "m02_branches": {
+      "name": "m02_branches",
+      "columns": {
+        "m02_id": {
+          "name": "m02_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "m02_public_id": {
+          "name": "m02_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m02_m01_tenant_id": {
+          "name": "m02_m01_tenant_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m02_code": {
+          "name": "m02_code",
+          "type": "varchar(50) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m02_name": {
+          "name": "m02_name",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m02_branch_type": {
+          "name": "m02_branch_type",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m02_address_line_1": {
+          "name": "m02_address_line_1",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m02_address_line_2": {
+          "name": "m02_address_line_2",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m02_city": {
+          "name": "m02_city",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m02_postal_code": {
+          "name": "m02_postal_code",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m02_phone": {
+          "name": "m02_phone",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m02_email": {
+          "name": "m02_email",
+          "type": "varchar(254)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m02_latitude": {
+          "name": "m02_latitude",
+          "type": "decimal(9,6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m02_longitude": {
+          "name": "m02_longitude",
+          "type": "decimal(9,6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m02_status": {
+          "name": "m02_status",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m02_main_tenant_key": {
+          "name": "m02_main_tenant_key",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "generated": {
+            "as": "CASE WHEN m02_branch_type = 'MAIN' THEN m02_m01_tenant_id END",
+            "type": "stored"
+          }
+        },
+        "m02_version": {
+          "name": "m02_version",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "0"
+        },
+        "m02_created_at": {
+          "name": "m02_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "m02_updated_at": {
+          "name": "m02_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "m02_u13_created_by": {
+          "name": "m02_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m02_u13_updated_by": {
+          "name": "m02_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_m02_public_id": {
+          "name": "uq_m02_public_id",
+          "columns": ["m02_public_id"],
+          "isUnique": true
+        },
+        "uq_m02_tenant_id": {
+          "name": "uq_m02_tenant_id",
+          "columns": ["m02_m01_tenant_id", "m02_id"],
+          "isUnique": true
+        },
+        "uq_m02_tenant_code": {
+          "name": "uq_m02_tenant_code",
+          "columns": ["m02_m01_tenant_id", "m02_code"],
+          "isUnique": true
+        },
+        "uq_m02_single_main": {
+          "name": "uq_m02_single_main",
+          "columns": ["m02_main_tenant_key"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_m02_m01_tenant": {
+          "name": "fk_m02_m01_tenant",
+          "tableFrom": "m02_branches",
+          "tableTo": "m01_tenants",
+          "columnsFrom": ["m02_m01_tenant_id"],
+          "columnsTo": ["m01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_m02_u13_created_by": {
+          "name": "fk_m02_u13_created_by",
+          "tableFrom": "m02_branches",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["m02_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_m02_u13_updated_by": {
+          "name": "fk_m02_u13_updated_by",
+          "tableFrom": "m02_branches",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["m02_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "m02_branches_m02_id": {
+          "name": "m02_branches_m02_id",
+          "columns": ["m02_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_m02_type": {
+          "name": "ck_m02_type",
+          "value": "`m02_branches`.`m02_branch_type` in ('MAIN', 'SUB')"
+        },
+        "ck_m02_status": {
+          "name": "ck_m02_status",
+          "value": "`m02_branches`.`m02_status` in ('ACTIVE', 'RESTRICTED', 'INACTIVE', 'CLOSED')"
+        }
+      }
+    },
+    "u02_customer_accounts": {
+      "name": "u02_customer_accounts",
+      "columns": {
+        "u02_id": {
+          "name": "u02_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "u02_public_id": {
+          "name": "u02_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u02_m01_tenant_id": {
+          "name": "u02_m01_tenant_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u02_c01_customer_id": {
+          "name": "u02_c01_customer_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u02_email": {
+          "name": "u02_email",
+          "type": "varchar(254)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u02_normalized_email": {
+          "name": "u02_normalized_email",
+          "type": "varchar(254) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u02_mobile_number": {
+          "name": "u02_mobile_number",
+          "type": "varchar(20) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u02_password_hash": {
+          "name": "u02_password_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u02_status": {
+          "name": "u02_status",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u02_email_verified_at": {
+          "name": "u02_email_verified_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u02_mobile_verified_at": {
+          "name": "u02_mobile_verified_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u02_password_changed_at": {
+          "name": "u02_password_changed_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u02_last_login_at": {
+          "name": "u02_last_login_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u02_version": {
+          "name": "u02_version",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "0"
+        },
+        "u02_created_at": {
+          "name": "u02_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "u02_updated_at": {
+          "name": "u02_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "u02_u13_created_by": {
+          "name": "u02_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u02_u13_updated_by": {
+          "name": "u02_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_u02_public_id": {
+          "name": "uq_u02_public_id",
+          "columns": ["u02_public_id"],
+          "isUnique": true
+        },
+        "uq_u02_tenant_id": {
+          "name": "uq_u02_tenant_id",
+          "columns": ["u02_m01_tenant_id", "u02_id"],
+          "isUnique": true
+        },
+        "uq_u02_tenant_email": {
+          "name": "uq_u02_tenant_email",
+          "columns": ["u02_m01_tenant_id", "u02_normalized_email"],
+          "isUnique": true
+        },
+        "uq_u02_tenant_mobile": {
+          "name": "uq_u02_tenant_mobile",
+          "columns": ["u02_m01_tenant_id", "u02_mobile_number"],
+          "isUnique": true
+        },
+        "uq_u02_tenant_profile": {
+          "name": "uq_u02_tenant_profile",
+          "columns": ["u02_m01_tenant_id", "u02_c01_customer_id"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_u02_m01_tenant": {
+          "name": "fk_u02_m01_tenant",
+          "tableFrom": "u02_customer_accounts",
+          "tableTo": "m01_tenants",
+          "columnsFrom": ["u02_m01_tenant_id"],
+          "columnsTo": ["m01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_u02_u13_created_by": {
+          "name": "fk_u02_u13_created_by",
+          "tableFrom": "u02_customer_accounts",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["u02_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_u02_u13_updated_by": {
+          "name": "fk_u02_u13_updated_by",
+          "tableFrom": "u02_customer_accounts",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["u02_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "u02_customer_accounts_u02_id": {
+          "name": "u02_customer_accounts_u02_id",
+          "columns": ["u02_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_u02_status": {
+          "name": "ck_u02_status",
+          "value": "`u02_customer_accounts`.`u02_status` in ('PENDING', 'ACTIVE', 'SUSPENDED', 'INACTIVE', 'ARCHIVED')"
+        },
+        "ck_u02_active_credentials": {
+          "name": "ck_u02_active_credentials",
+          "value": "`u02_customer_accounts`.`u02_status` <> 'ACTIVE' OR (`u02_customer_accounts`.`u02_password_hash` IS NOT NULL AND CHAR_LENGTH(`u02_customer_accounts`.`u02_password_hash`) > 0 AND `u02_customer_accounts`.`u02_email_verified_at` IS NOT NULL)"
+        },
+        "ck_u02_mobile_e164": {
+          "name": "ck_u02_mobile_e164",
+          "value": "`u02_customer_accounts`.`u02_mobile_number` REGEXP '^[+][1-9][0-9]{1,14}$'"
+        }
+      }
+    },
+    "m03_tenant_domains": {
+      "name": "m03_tenant_domains",
+      "columns": {
+        "m03_id": {
+          "name": "m03_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "m03_public_id": {
+          "name": "m03_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m03_m01_tenant_id": {
+          "name": "m03_m01_tenant_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m03_hostname": {
+          "name": "m03_hostname",
+          "type": "varchar(253) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m03_domain_type": {
+          "name": "m03_domain_type",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m03_is_primary": {
+          "name": "m03_is_primary",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "m03_status": {
+          "name": "m03_status",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m03_verification_token_hash": {
+          "name": "m03_verification_token_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m03_verified_at": {
+          "name": "m03_verified_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m03_activated_at": {
+          "name": "m03_activated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m03_primary_tenant_key": {
+          "name": "m03_primary_tenant_key",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "generated": {
+            "as": "CASE WHEN m03_is_primary = 1 THEN m03_m01_tenant_id END",
+            "type": "stored"
+          }
+        },
+        "m03_version": {
+          "name": "m03_version",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "0"
+        },
+        "m03_created_at": {
+          "name": "m03_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "m03_updated_at": {
+          "name": "m03_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "m03_u13_created_by": {
+          "name": "m03_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m03_u13_updated_by": {
+          "name": "m03_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_m03_public_id": {
+          "name": "uq_m03_public_id",
+          "columns": ["m03_public_id"],
+          "isUnique": true
+        },
+        "uq_m03_tenant_id": {
+          "name": "uq_m03_tenant_id",
+          "columns": ["m03_m01_tenant_id", "m03_id"],
+          "isUnique": true
+        },
+        "uq_m03_hostname": {
+          "name": "uq_m03_hostname",
+          "columns": ["m03_hostname"],
+          "isUnique": true
+        },
+        "uq_m03_single_primary": {
+          "name": "uq_m03_single_primary",
+          "columns": ["m03_primary_tenant_key"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_m03_m01_tenant": {
+          "name": "fk_m03_m01_tenant",
+          "tableFrom": "m03_tenant_domains",
+          "tableTo": "m01_tenants",
+          "columnsFrom": ["m03_m01_tenant_id"],
+          "columnsTo": ["m01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_m03_u13_created_by": {
+          "name": "fk_m03_u13_created_by",
+          "tableFrom": "m03_tenant_domains",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["m03_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_m03_u13_updated_by": {
+          "name": "fk_m03_u13_updated_by",
+          "tableFrom": "m03_tenant_domains",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["m03_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "m03_tenant_domains_m03_id": {
+          "name": "m03_tenant_domains_m03_id",
+          "columns": ["m03_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_m03_type": {
+          "name": "ck_m03_type",
+          "value": "`m03_tenant_domains`.`m03_domain_type` in ('SUBDOMAIN', 'CUSTOM')"
+        },
+        "ck_m03_status": {
+          "name": "ck_m03_status",
+          "value": "`m03_tenant_domains`.`m03_status` in ('PENDING_VERIFICATION', 'VERIFIED', 'ACTIVE', 'FAILED', 'DISABLED')"
+        },
+        "ck_m03_normalized_hostname": {
+          "name": "ck_m03_normalized_hostname",
+          "value": "`m03_tenant_domains`.`m03_hostname` = LOWER(TRIM(`m03_tenant_domains`.`m03_hostname`)) AND RIGHT(`m03_tenant_domains`.`m03_hostname`, 1) <> '.' AND CHAR_LENGTH(`m03_tenant_domains`.`m03_hostname`) > 0"
+        },
+        "ck_m03_active_verified": {
+          "name": "ck_m03_active_verified",
+          "value": "`m03_tenant_domains`.`m03_status` <> 'ACTIVE' OR `m03_tenant_domains`.`m03_verified_at` IS NOT NULL"
+        }
+      }
+    },
+    "s02_features": {
+      "name": "s02_features",
+      "columns": {
+        "s02_id": {
+          "name": "s02_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "s02_code": {
+          "name": "s02_code",
+          "type": "varchar(100) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s02_name": {
+          "name": "s02_name",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s02_module": {
+          "name": "s02_module",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s02_description": {
+          "name": "s02_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "s02_status": {
+          "name": "s02_status",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s02_created_at": {
+          "name": "s02_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s02_updated_at": {
+          "name": "s02_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s02_u13_created_by": {
+          "name": "s02_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s02_u13_updated_by": {
+          "name": "s02_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_s02_code": {
+          "name": "uq_s02_code",
+          "columns": ["s02_code"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_s02_u13_created_by": {
+          "name": "fk_s02_u13_created_by",
+          "tableFrom": "s02_features",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s02_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s02_u13_updated_by": {
+          "name": "fk_s02_u13_updated_by",
+          "tableFrom": "s02_features",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s02_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "s02_features_s02_id": {
+          "name": "s02_features_s02_id",
+          "columns": ["s02_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_s02_status": {
+          "name": "ck_s02_status",
+          "value": "`s02_features`.`s02_status` in ('ACTIVE', 'INACTIVE')"
+        }
+      }
+    },
+    "s03_plan_features": {
+      "name": "s03_plan_features",
+      "columns": {
+        "s03_id": {
+          "name": "s03_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "s03_s01_plan_id": {
+          "name": "s03_s01_plan_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s03_s02_feature_id": {
+          "name": "s03_s02_feature_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s03_is_enabled": {
+          "name": "s03_is_enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "s03_configuration": {
+          "name": "s03_configuration",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "s03_created_at": {
+          "name": "s03_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s03_updated_at": {
+          "name": "s03_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s03_u13_created_by": {
+          "name": "s03_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s03_u13_updated_by": {
+          "name": "s03_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_s03_plan_feature": {
+          "name": "uq_s03_plan_feature",
+          "columns": ["s03_s01_plan_id", "s03_s02_feature_id"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_s03_s01_plan": {
+          "name": "fk_s03_s01_plan",
+          "tableFrom": "s03_plan_features",
+          "tableTo": "s01_plans",
+          "columnsFrom": ["s03_s01_plan_id"],
+          "columnsTo": ["s01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s03_s02_feature": {
+          "name": "fk_s03_s02_feature",
+          "tableFrom": "s03_plan_features",
+          "tableTo": "s02_features",
+          "columnsFrom": ["s03_s02_feature_id"],
+          "columnsTo": ["s02_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s03_u13_created_by": {
+          "name": "fk_s03_u13_created_by",
+          "tableFrom": "s03_plan_features",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s03_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s03_u13_updated_by": {
+          "name": "fk_s03_u13_updated_by",
+          "tableFrom": "s03_plan_features",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s03_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "s03_plan_features_s03_id": {
+          "name": "s03_plan_features_s03_id",
+          "columns": ["s03_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "s05_plan_limits": {
+      "name": "s05_plan_limits",
+      "columns": {
+        "s05_id": {
+          "name": "s05_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "s05_s01_plan_id": {
+          "name": "s05_s01_plan_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s05_s04_resource_limit_id": {
+          "name": "s05_s04_resource_limit_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s05_limit_value": {
+          "name": "s05_limit_value",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "s05_is_unlimited": {
+          "name": "s05_is_unlimited",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "s05_warning_percentage": {
+          "name": "s05_warning_percentage",
+          "type": "tinyint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 80
+        },
+        "s05_created_at": {
+          "name": "s05_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s05_updated_at": {
+          "name": "s05_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s05_u13_created_by": {
+          "name": "s05_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s05_u13_updated_by": {
+          "name": "s05_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_s05_plan_limit": {
+          "name": "uq_s05_plan_limit",
+          "columns": ["s05_s01_plan_id", "s05_s04_resource_limit_id"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_s05_s01_plan": {
+          "name": "fk_s05_s01_plan",
+          "tableFrom": "s05_plan_limits",
+          "tableTo": "s01_plans",
+          "columnsFrom": ["s05_s01_plan_id"],
+          "columnsTo": ["s01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s05_s04_resource_limit": {
+          "name": "fk_s05_s04_resource_limit",
+          "tableFrom": "s05_plan_limits",
+          "tableTo": "s04_resource_limits",
+          "columnsFrom": ["s05_s04_resource_limit_id"],
+          "columnsTo": ["s04_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s05_u13_created_by": {
+          "name": "fk_s05_u13_created_by",
+          "tableFrom": "s05_plan_limits",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s05_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s05_u13_updated_by": {
+          "name": "fk_s05_u13_updated_by",
+          "tableFrom": "s05_plan_limits",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s05_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "s05_plan_limits_s05_id": {
+          "name": "s05_plan_limits_s05_id",
+          "columns": ["s05_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_s05_unlimited_consistency": {
+          "name": "ck_s05_unlimited_consistency",
+          "value": "`s05_plan_limits`.`s05_is_unlimited` = (`s05_plan_limits`.`s05_limit_value` IS NULL)"
+        },
+        "ck_s05_warning_percentage": {
+          "name": "ck_s05_warning_percentage",
+          "value": "`s05_plan_limits`.`s05_warning_percentage` <= 100"
+        }
+      }
+    },
+    "s06_plan_prices": {
+      "name": "s06_plan_prices",
+      "columns": {
+        "s06_id": {
+          "name": "s06_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "s06_public_id": {
+          "name": "s06_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s06_s01_plan_id": {
+          "name": "s06_s01_plan_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s06_billing_cycle": {
+          "name": "s06_billing_cycle",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s06_currency_code": {
+          "name": "s06_currency_code",
+          "type": "char(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s06_amount": {
+          "name": "s06_amount",
+          "type": "decimal(19,4)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s06_effective_from": {
+          "name": "s06_effective_from",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s06_effective_to": {
+          "name": "s06_effective_to",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "s06_status": {
+          "name": "s06_status",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s06_created_at": {
+          "name": "s06_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s06_u13_created_by": {
+          "name": "s06_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_s06_public_id": {
+          "name": "uq_s06_public_id",
+          "columns": ["s06_public_id"],
+          "isUnique": true
+        },
+        "uq_s06_plan_cycle_currency_start": {
+          "name": "uq_s06_plan_cycle_currency_start",
+          "columns": [
+            "s06_s01_plan_id",
+            "s06_billing_cycle",
+            "s06_currency_code",
+            "s06_effective_from"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_s06_s01_plan": {
+          "name": "fk_s06_s01_plan",
+          "tableFrom": "s06_plan_prices",
+          "tableTo": "s01_plans",
+          "columnsFrom": ["s06_s01_plan_id"],
+          "columnsTo": ["s01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s06_u13_created_by": {
+          "name": "fk_s06_u13_created_by",
+          "tableFrom": "s06_plan_prices",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s06_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "s06_plan_prices_s06_id": {
+          "name": "s06_plan_prices_s06_id",
+          "columns": ["s06_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_s06_type": {
+          "name": "ck_s06_type",
+          "value": "`s06_plan_prices`.`s06_billing_cycle` in ('LIFETIME', 'MONTHLY', 'YEARLY')"
+        },
+        "ck_s06_status": {
+          "name": "ck_s06_status",
+          "value": "`s06_plan_prices`.`s06_status` in ('ACTIVE', 'INACTIVE', 'RETIRED')"
+        },
+        "ck_s06_nonnegative_amount": {
+          "name": "ck_s06_nonnegative_amount",
+          "value": "`s06_plan_prices`.`s06_amount` >= 0"
+        },
+        "ck_s06_effective_interval": {
+          "name": "ck_s06_effective_interval",
+          "value": "`s06_plan_prices`.`s06_effective_to` IS NULL OR `s06_plan_prices`.`s06_effective_to` > `s06_plan_prices`.`s06_effective_from`"
+        }
+      }
+    },
+    "s01_plans": {
+      "name": "s01_plans",
+      "columns": {
+        "s01_id": {
+          "name": "s01_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "s01_public_id": {
+          "name": "s01_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s01_code": {
+          "name": "s01_code",
+          "type": "varchar(50) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s01_name": {
+          "name": "s01_name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s01_description": {
+          "name": "s01_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "s01_is_default": {
+          "name": "s01_is_default",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "s01_is_public": {
+          "name": "s01_is_public",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "s01_display_order": {
+          "name": "s01_display_order",
+          "type": "int unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "s01_status": {
+          "name": "s01_status",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s01_default_key": {
+          "name": "s01_default_key",
+          "type": "tinyint unsigned",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "generated": {
+            "as": "CASE WHEN s01_is_default = 1 THEN 1 END",
+            "type": "stored"
+          }
+        },
+        "s01_version": {
+          "name": "s01_version",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "0"
+        },
+        "s01_created_at": {
+          "name": "s01_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s01_updated_at": {
+          "name": "s01_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s01_u13_created_by": {
+          "name": "s01_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s01_u13_updated_by": {
+          "name": "s01_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_s01_public_id": {
+          "name": "uq_s01_public_id",
+          "columns": ["s01_public_id"],
+          "isUnique": true
+        },
+        "uq_s01_code": {
+          "name": "uq_s01_code",
+          "columns": ["s01_code"],
+          "isUnique": true
+        },
+        "uq_s01_single_default": {
+          "name": "uq_s01_single_default",
+          "columns": ["s01_default_key"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_s01_u13_created_by": {
+          "name": "fk_s01_u13_created_by",
+          "tableFrom": "s01_plans",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s01_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s01_u13_updated_by": {
+          "name": "fk_s01_u13_updated_by",
+          "tableFrom": "s01_plans",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s01_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "s01_plans_s01_id": {
+          "name": "s01_plans_s01_id",
+          "columns": ["s01_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_s01_status": {
+          "name": "ck_s01_status",
+          "value": "`s01_plans`.`s01_status` in ('ACTIVE', 'INACTIVE')"
+        },
+        "ck_s01_free_default": {
+          "name": "ck_s01_free_default",
+          "value": "`s01_plans`.`s01_is_default` = 0 OR `s01_plans`.`s01_code` = 'FREE'"
+        }
+      }
+    },
+    "u03_platform_admin_users": {
+      "name": "u03_platform_admin_users",
+      "columns": {
+        "u03_id": {
+          "name": "u03_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "u03_public_id": {
+          "name": "u03_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_username": {
+          "name": "u03_username",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_normalized_username": {
+          "name": "u03_normalized_username",
+          "type": "varchar(100) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_email": {
+          "name": "u03_email",
+          "type": "varchar(254)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_normalized_email": {
+          "name": "u03_normalized_email",
+          "type": "varchar(254) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_display_name": {
+          "name": "u03_display_name",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_password_hash": {
+          "name": "u03_password_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_status": {
+          "name": "u03_status",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_email_verified_at": {
+          "name": "u03_email_verified_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u03_password_changed_at": {
+          "name": "u03_password_changed_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u03_last_login_at": {
+          "name": "u03_last_login_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u03_version": {
+          "name": "u03_version",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "0"
+        },
+        "u03_created_at": {
+          "name": "u03_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "u03_updated_at": {
+          "name": "u03_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "u03_u13_created_by": {
+          "name": "u03_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u03_u13_updated_by": {
+          "name": "u03_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_u03_public_id": {
+          "name": "uq_u03_public_id",
+          "columns": ["u03_public_id"],
+          "isUnique": true
+        },
+        "uq_u03_username": {
+          "name": "uq_u03_username",
+          "columns": ["u03_normalized_username"],
+          "isUnique": true
+        },
+        "uq_u03_email": {
+          "name": "uq_u03_email",
+          "columns": ["u03_normalized_email"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_u03_u13_created_by": {
+          "name": "fk_u03_u13_created_by",
+          "tableFrom": "u03_platform_admin_users",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["u03_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_u03_u13_updated_by": {
+          "name": "fk_u03_u13_updated_by",
+          "tableFrom": "u03_platform_admin_users",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["u03_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "u03_platform_admin_users_u03_id": {
+          "name": "u03_platform_admin_users_u03_id",
+          "columns": ["u03_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_u03_status": {
+          "name": "ck_u03_status",
+          "value": "`u03_platform_admin_users`.`u03_status` in ('ACTIVE', 'SUSPENDED', 'INACTIVE')"
+        }
+      }
+    },
+    "s04_resource_limits": {
+      "name": "s04_resource_limits",
+      "columns": {
+        "s04_id": {
+          "name": "s04_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "s04_code": {
+          "name": "s04_code",
+          "type": "varchar(100) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s04_name": {
+          "name": "s04_name",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s04_unit": {
+          "name": "s04_unit",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s04_description": {
+          "name": "s04_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "s04_status": {
+          "name": "s04_status",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s04_created_at": {
+          "name": "s04_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s04_updated_at": {
+          "name": "s04_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "s04_u13_created_by": {
+          "name": "s04_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "s04_u13_updated_by": {
+          "name": "s04_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_s04_code": {
+          "name": "uq_s04_code",
+          "columns": ["s04_code"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_s04_u13_created_by": {
+          "name": "fk_s04_u13_created_by",
+          "tableFrom": "s04_resource_limits",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s04_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_s04_u13_updated_by": {
+          "name": "fk_s04_u13_updated_by",
+          "tableFrom": "s04_resource_limits",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["s04_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "s04_resource_limits_s04_id": {
+          "name": "s04_resource_limits_s04_id",
+          "columns": ["s04_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_s04_status": {
+          "name": "ck_s04_status",
+          "value": "`s04_resource_limits`.`s04_status` in ('ACTIVE', 'INACTIVE')"
+        }
+      }
+    },
+    "u01_staff_users": {
+      "name": "u01_staff_users",
+      "columns": {
+        "u01_id": {
+          "name": "u01_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "u01_public_id": {
+          "name": "u01_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_m01_tenant_id": {
+          "name": "u01_m01_tenant_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_username": {
+          "name": "u01_username",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_normalized_username": {
+          "name": "u01_normalized_username",
+          "type": "varchar(100) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_first_name": {
+          "name": "u01_first_name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_last_name": {
+          "name": "u01_last_name",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u01_email": {
+          "name": "u01_email",
+          "type": "varchar(254)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_normalized_email": {
+          "name": "u01_normalized_email",
+          "type": "varchar(254) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_mobile_number": {
+          "name": "u01_mobile_number",
+          "type": "varchar(20) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_password_hash": {
+          "name": "u01_password_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u01_is_owner": {
+          "name": "u01_is_owner",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "u01_status": {
+          "name": "u01_status",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_email_verified_at": {
+          "name": "u01_email_verified_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u01_mobile_verified_at": {
+          "name": "u01_mobile_verified_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u01_password_changed_at": {
+          "name": "u01_password_changed_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u01_last_login_at": {
+          "name": "u01_last_login_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "u01_version": {
+          "name": "u01_version",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "0"
+        },
+        "u01_created_at": {
+          "name": "u01_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "u01_updated_at": {
+          "name": "u01_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "u01_u13_created_by": {
+          "name": "u01_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "u01_u13_updated_by": {
+          "name": "u01_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_u01_public_id": {
+          "name": "uq_u01_public_id",
+          "columns": ["u01_public_id"],
+          "isUnique": true
+        },
+        "uq_u01_tenant_id": {
+          "name": "uq_u01_tenant_id",
+          "columns": ["u01_m01_tenant_id", "u01_id"],
+          "isUnique": true
+        },
+        "uq_u01_tenant_username": {
+          "name": "uq_u01_tenant_username",
+          "columns": ["u01_m01_tenant_id", "u01_normalized_username"],
+          "isUnique": true
+        },
+        "uq_u01_tenant_email": {
+          "name": "uq_u01_tenant_email",
+          "columns": ["u01_m01_tenant_id", "u01_normalized_email"],
+          "isUnique": true
+        },
+        "uq_u01_tenant_mobile": {
+          "name": "uq_u01_tenant_mobile",
+          "columns": ["u01_m01_tenant_id", "u01_mobile_number"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_u01_m01_tenant": {
+          "name": "fk_u01_m01_tenant",
+          "tableFrom": "u01_staff_users",
+          "tableTo": "m01_tenants",
+          "columnsFrom": ["u01_m01_tenant_id"],
+          "columnsTo": ["m01_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_u01_u13_created_by": {
+          "name": "fk_u01_u13_created_by",
+          "tableFrom": "u01_staff_users",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["u01_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_u01_u13_updated_by": {
+          "name": "fk_u01_u13_updated_by",
+          "tableFrom": "u01_staff_users",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["u01_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "u01_staff_users_u01_id": {
+          "name": "u01_staff_users_u01_id",
+          "columns": ["u01_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_u01_status": {
+          "name": "ck_u01_status",
+          "value": "`u01_staff_users`.`u01_status` in ('INVITED', 'ACTIVE', 'SUSPENDED', 'INACTIVE', 'ARCHIVED')"
+        },
+        "ck_u01_username_login_class": {
+          "name": "ck_u01_username_login_class",
+          "value": "`u01_staff_users`.`u01_normalized_username` NOT LIKE '%@%' AND `u01_staff_users`.`u01_normalized_username` NOT REGEXP '^[+]?[0-9]+$'"
+        },
+        "ck_u01_active_credentials": {
+          "name": "ck_u01_active_credentials",
+          "value": "`u01_staff_users`.`u01_status` <> 'ACTIVE' OR (`u01_staff_users`.`u01_password_hash` IS NOT NULL AND CHAR_LENGTH(`u01_staff_users`.`u01_password_hash`) > 0 AND `u01_staff_users`.`u01_email_verified_at` IS NOT NULL)"
+        },
+        "ck_u01_mobile_e164": {
+          "name": "ck_u01_mobile_e164",
+          "value": "`u01_staff_users`.`u01_mobile_number` REGEXP '^[+][1-9][0-9]{1,14}$'"
+        }
+      }
+    },
+    "m01_tenants": {
+      "name": "m01_tenants",
+      "columns": {
+        "m01_id": {
+          "name": "m01_id",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "m01_public_id": {
+          "name": "m01_public_id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m01_code": {
+          "name": "m01_code",
+          "type": "varchar(50) COLLATE utf8mb4_0900_bin",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m01_business_name": {
+          "name": "m01_business_name",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m01_legal_name": {
+          "name": "m01_legal_name",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m01_registration_number": {
+          "name": "m01_registration_number",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m01_email": {
+          "name": "m01_email",
+          "type": "varchar(254)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m01_phone": {
+          "name": "m01_phone",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m01_country_code": {
+          "name": "m01_country_code",
+          "type": "char(2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'LK'"
+        },
+        "m01_currency_code": {
+          "name": "m01_currency_code",
+          "type": "char(3)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'LKR'"
+        },
+        "m01_timezone": {
+          "name": "m01_timezone",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'Asia/Colombo'"
+        },
+        "m01_default_language": {
+          "name": "m01_default_language",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'en'"
+        },
+        "m01_status": {
+          "name": "m01_status",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'PENDING'"
+        },
+        "m01_activated_at": {
+          "name": "m01_activated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "m01_version": {
+          "name": "m01_version",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "0"
+        },
+        "m01_created_at": {
+          "name": "m01_created_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "m01_updated_at": {
+          "name": "m01_updated_at",
+          "type": "datetime(6)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "CURRENT_TIMESTAMP(6)"
+        },
+        "m01_u13_created_by": {
+          "name": "m01_u13_created_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "m01_u13_updated_by": {
+          "name": "m01_u13_updated_by",
+          "type": "bigint unsigned",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_m01_public_id": {
+          "name": "uq_m01_public_id",
+          "columns": ["m01_public_id"],
+          "isUnique": true
+        },
+        "uq_m01_code": {
+          "name": "uq_m01_code",
+          "columns": ["m01_code"],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "fk_m01_u13_created_by": {
+          "name": "fk_m01_u13_created_by",
+          "tableFrom": "m01_tenants",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["m01_u13_created_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "fk_m01_u13_updated_by": {
+          "name": "fk_m01_u13_updated_by",
+          "tableFrom": "m01_tenants",
+          "tableTo": "u13_actors",
+          "columnsFrom": ["m01_u13_updated_by"],
+          "columnsTo": ["u13_id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "m01_tenants_m01_id": {
+          "name": "m01_tenants_m01_id",
+          "columns": ["m01_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {
+        "ck_m01_status": {
+          "name": "ck_m01_status",
+          "value": "`m01_tenants`.`m01_status` in ('PENDING', 'ACTIVE', 'SUSPENDED', 'CLOSED')"
+        }
+      }
+    }
+  },
+  "views": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "tables": {},
+    "indexes": {}
+  }
+}
