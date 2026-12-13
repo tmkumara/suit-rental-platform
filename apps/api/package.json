@@ -7,7 +7,12 @@
     "dev": "node --env-file-if-exists=../../.env --watch --import tsx src/server.ts",
     "start": "node --enable-source-maps dist/server.js",
     "build": "esbuild src/server.ts --bundle --platform=node --target=node24 --format=esm --external:fastify --external:@fastify/* --external:zod --sourcemap --outfile=dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=../../.env --import tsx src/db/cli.ts migrate",
+    "db:seed": "node --env-file-if-exists=../../.env --import tsx src/db/cli.ts seed",
+    "db:validate": "node --env-file-if-exists=../../.env --import tsx src/db/cli.ts validate",
+    "db:test": "node -e \"if (!process.env.MYSQL_TEST_URL) { console.error('MYSQL_TEST_URL is required'); process.exit(1) }\" && vitest run test/database.integration.test.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.1.0",

@@ -23,4 +23,4 @@ Visit `http://localhost:8085/health`, `http://localhost:8085/api/v1/info`, or `h
 
 For a physical mobile device, set `API_HOST=0.0.0.0` in the root environment file and `EXPO_PUBLIC_API_URL=http://<computer-lan-ip>:8085` in `apps/mobile/.env.local`. Put the computer and device on the same trusted LAN and open the app with Expo Go for SDK 58. For Android emulators, the host address is typically `10.0.2.2`. Static CI validation uses no emulator or native build.
 
-Drizzle configuration lives at `apps/api/drizzle.config.ts`. Run future Drizzle commands from that directory with local database credentials when a migration task is approved.
+Use the [database foundation guide](DATABASE_FOUNDATION.md) for explicit migrations, reference seeds and MySQL integration tests.
